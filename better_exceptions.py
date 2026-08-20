@@ -1,6 +1,6 @@
 from typing import List, TypeVar, Dict
 
-def check_options[T](options: List[T], item: T, options_name: str = "options"):
+def check_options(options: List, item, options_name: str = "options"):
     """
     Checks if item is in options. If not, raises informative ValueError
     """
