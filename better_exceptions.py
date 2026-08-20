@@ -1,0 +1,32 @@
+from typing import List, TypeVar, Dict
+
+def check_options[T](options: List[T], item: T, options_name: str = "options"):
+    """
+    Checks if item is in options. If not, raises informative ValueError
+    """
+    if item not in options:
+        raise ValueError(
+            f"Avalilable {options_name} are {options}."
+            f"Got {item} instead"
+        )
+        
+def check_kwargs(required: List[str], provided: List[str], strict=False):
+    """
+    Checks provided kwargs against required ones.
+    Raises ValueError if any required kwarg is missing from required kwargs.
+    If strict, raises ValueError if any non-required kwarg is provided
+    """
+    provided = set(provided)
+    required = set(required)
+    if not provided.intersection(required) == required:
+        missing = required - provided
+        raise ValueError(
+            f"Missing required kwargs: {required}"
+        )
+    if strict:
+        extra=provided - required
+        if extra:
+            raise ValueError(
+                f"Extra kwargs provided: {extra}"
+            )
+
