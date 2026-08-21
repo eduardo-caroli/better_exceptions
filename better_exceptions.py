@@ -1,4 +1,5 @@
 from typing import List, TypeVar, Dict
+from collections.abc import Container
 
 def check_options(options: List, item, options_name: str = "options"):
     """
@@ -30,3 +31,11 @@ def check_kwargs(required: List[str], provided: List[str], strict=False):
                 f"Extra kwargs provided: {extra}"
             )
 
+
+def check_pertinence(item, container: Container, container_name: str, verbose=False):
+    if item in container:
+        return
+    if verbose:
+        raise ValueError(f"{container_name} ({container}) should contain {item}")
+    else:
+        raise ValueError(f"{container_name} should contain {item}")
